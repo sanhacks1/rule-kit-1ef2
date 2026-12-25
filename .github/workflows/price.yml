@@ -1,0 +1,8 @@
+name: price
+on: pull_request
+jobs:
+  price-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: "! grep -nE 'costs [0-9]+ per' docs/*.md"
